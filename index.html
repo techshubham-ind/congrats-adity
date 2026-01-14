@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations Adity | Gold Medalist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --white: #ffffff;
+            --bg: #050505;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: var(--bg);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 1. Firework Particle Styling */
+        .score-particle {
+            position: fixed; pointer-events: none;
+            z-index: 10000; font-weight: 800;
+            color: var(--gold); font-size: 1.2rem;
+            animation: explode 1.5s forwards ease-out;
+        }
+        @keyframes explode {
+            0% { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.5); opacity: 0; }
+        }
+
+        /* Lock Screen */
+        #lock-screen {
+            position: fixed; inset: 0; background: #000;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 10001; transition: 1.5s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+        #lock-screen.unlocked { transform: translateY(-100%); }
+
+        .lock-card { text-align: center; border: 1px solid var(--gold); padding: 50px; background: #0a0a0a; }
+        .lock-input {
+            background: transparent; border: none; border-bottom: 2px solid var(--gold);
+            color: white; text-align: center; font-size: 1.5rem; outline: none; margin: 20px 0;
+        }
+
+        /* Main Reveal Section */
+        .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }
+        
+        .image-duo { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+        .frame { 
+            width: 300px; border: 4px solid var(--gold); border-radius: 10px; 
+            overflow: hidden; box-shadow: 0 0 30px var(--gold); transition: 0.5s;
+        }
+        .frame:hover { transform: scale(1.05); box-shadow: 0 0 60px var(--gold); }
+        .frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .name-trigger {
+            font-family: 'Cinzel'; font-size: 4.5rem; color: var(--gold);
+            cursor: pointer; margin: 10px 0; transition: 0.3s;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        .name-trigger:hover { transform: scale(1.1); text-shadow: 0 0 40px var(--gold); }
+
+        /* Surprise Orbs */
+        .orb {
+            position: fixed; border-radius: 50%;
+            background: radial-gradient(circle, var(--gold), transparent);
+            cursor: pointer; z-index: 50; opacity: 0.4;
+        }
+
+        /* 2. Photo Gallery (Perfect Crop) */
+        .gallery {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px; padding: 50px 20px;
+        }
+        .mem-card {
+            background: #111; padding: 10px; border-radius: 5px;
+            border-bottom: 3px solid var(--gold); opacity: 0; transform: translateY(30px);
+        }
+        .mem-card.reveal { opacity: 1; transform: translateY(0); transition: 0.8s; }
+        .crop { width: 100%; aspect-ratio: 1/1; overflow: hidden; }
+        .crop img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 3. Proud Letter */
+        .letter-section { padding: 100px 20px; background: #000; display: flex; justify-content: center; }
+        .letter {
+            max-width: 600px; background: white; color: #111; padding: 50px;
+            box-shadow: 15px 15px 0 var(--gold); transform: rotate(-1deg);
+        }
+        .letter h2 { font-family: 'Dancing Script'; font-size: 3.5rem; color: #b8860b; margin: 0 0 20px; }
+        .letter p { font-size: 1.2rem; line-height: 1.8; font-weight: 500; }
+
+        .btn-gold {
+            background: var(--gold); color: black; border: none; padding: 15px 40px;
+            font-weight: 800; cursor: pointer; border-radius: 50px; margin-top: 20px;
+        }
+
+        footer { text-align: center; padding: 60px; opacity: 0.3; letter-spacing: 5px; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="lock-card">
+            <h1 style="font-family: 'Cinzel'; color: var(--gold); letter-spacing: 10px;">ADITY</h1>
+            <p>A MOMENT OF PRIDE</p>
+            <input type="password" id="passInput" class="lock-input" placeholder="Type: adity">
+            <br>
+            <button onclick="unlock()" class="btn-gold">Enter Hall of Fame</button>
+        </div>
+    </div>
+
+    <div id="main" style="display:none;">
+        <section class="hero">
+            <div class="image-duo">
+                <div class="frame"><img src="her.png" alt="Adity"></div>
+                <div class="frame"><img src="result.png" alt="Olympiad Result"></div>
+            </div>
+            <p style="letter-spacing: 5px; opacity: 0.7;">CONGRATULATIONS</p>
+            <h1 class="name-trigger" onclick="fireworks(event)">ADITY</h1>
+            <p style="color: var(--gold); font-weight: 600;">GOLD MEDALIST | CLASS TOPPER</p>
+            <p style="margin-top: 20px; font-style: italic; opacity: 0.5;">(Tap your name for a surprise!)</p>
+        </section>
+
+        <div class="gallery" id="gallery-container"></div>
+
+        <div class="letter-section">
+            <div class="letter">
+                <h2>My Dearest Adity,</h2>
+                <p>
+                    Today, the world sees what I have always known—that you are brilliant, hardworking, and absolutely extraordinary. 
+                    Seeing you earn the <strong>Medal of Excellence-Gold</strong> as a <strong>Class Topper</strong> makes me beam with pride.<br><br>
+                    You didn't just win a medal; you showed everyone the power of your dedication. Your score of <strong>83.4504</strong> is incredible, but your spirit is what truly shines.<br><br>
+                    I am so incredibly proud of you. This is just one of many victories you will achieve, and I'll be here cheering for you every single time.<br><br>
+                    <strong>With infinite pride and love,<br>Shubham</strong>
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            DESIGNED FOR CHAMPION ADITY | BY SHUBHAM MAHATO
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const accolades = ["GENIUS", "CHAMPION", "GOLD MEDALIST", "PROUD OF YOU", "TOPPER", "SMARTEST"];
+
+        function unlock() {
+            if(document.getElementById('passInput').value.toLowerCase() === 'adity') {
+                document.getElementById('lock-screen').classList.add('unlocked');
+                document.getElementById('main').style.display = 'block';
+                initGallery();
+                initOrbs();
+                confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 }, colors:['#d4af37','#ffffff'] });
+            }
+        }
+
+        // The 83.4504 Firework Effect
+        function fireworks(e) {
+            const count = 30;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'score-particle';
+                p.innerText = '83.4504';
+                p.style.left = e.clientX + 'px';
+                p.style.top = e.clientY + 'px';
+                
+                const tx = (Math.random() - 0.5) * 600;
+                const ty = (Math.random() - 0.5) * 600;
+                p.style.setProperty('--tx', `${tx}px`);
+                p.style.setProperty('--ty', `${ty}px`);
+                
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1500);
+            }
+            confetti({ particleCount: 100, spread: 100, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight } });
+        }
+
+        function initGallery() {
+            const container = document.getElementById('gallery-container');
+            for(let i=1; i<=26; i++) {
+                const card = document.createElement('div');
+                card.className = 'mem-card';
+                card.innerHTML = `<div class="crop"><img src="img${i}.png"></div><p style="text-align:center; color:var(--gold); font-size:0.8rem; margin-top:10px;">MEMORIE ${i}</p>`;
+                container.appendChild(card);
+            }
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('reveal'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.mem-card').forEach(m => observer.observe(m));
+        }
+
+        function initOrbs() {
+            for(let i=0; i<80; i++) {
+                const orb = document.createElement('div');
+                orb.className = 'orb';
+                const size = Math.random() * 20 + 5;
+                orb.style.width = size + 'px';
+                orb.style.height = size + 'px';
+                orb.style.left = Math.random() * 100 + 'vw';
+                orb.style.top = Math.random() * 100 + 'vh';
+                
+                orb.onclick = () => {
+                    const txt = document.createElement('div');
+                    txt.style.position = 'fixed';
+                    txt.style.left = orb.style.left;
+                    txt.style.top = orb.style.top;
+                    txt.style.color = 'var(--gold)';
+                    txt.style.fontWeight = 'bold';
+                    txt.innerText = accolades[Math.floor(Math.random()*accolades.length)];
+                    document.body.appendChild(txt);
+                    orb.style.display = 'none';
+                    setTimeout(() => txt.remove(), 1000);
+                };
+                document.body.appendChild(orb);
+            }
+        }
+    </script>
+</body>
+</html>
